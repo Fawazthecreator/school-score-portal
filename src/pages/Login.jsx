@@ -26,7 +26,16 @@ export default function Login({ externalError = "" }) {
       setSubmitting(false);
     }
   }
+  async function handleReset(e) {
+    e.preventDefault();
 
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin,
+    });
+    if (error) {
+      setErrorMsg(error.message);
+    }
+  }
   return (
     <div
       style={{
@@ -110,6 +119,13 @@ export default function Login({ externalError = "" }) {
           }}
         />
 
+          <button
+    type="button"
+    onClick={handleReset}
+    style={{ display: 'block', marginTop: '1rem' }}
+  >
+    Forgot Password?
+  </button>
         <button
           type="submit"
           disabled={submitting}
