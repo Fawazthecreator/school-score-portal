@@ -18,7 +18,7 @@ export default function Login({ externalError = "" }) {
 
     const { error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
-      password,
+      password, options: { redirectTo: window.location.origin }
     });
 
     if (error) {
