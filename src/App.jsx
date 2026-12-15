@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'React';
 import { useEffect, useState } from "react";
 import { supabase } from "./lib/supabase";
 import Login from "./pages/Login.jsx";
